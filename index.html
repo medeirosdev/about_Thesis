@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Thesis — IA para pesquisadores</title>
-  <meta name="description" content="Thesis transforma uma ideia de pesquisa em um relatório completo: o que já foi feito, quem trabalha no tema, limitações, lacunas, datasets e editais." />
+  <meta name="description" content="Thesis transforma uma ideia de pesquisa em um relatório completo: o que já foi feito, quem trabalha no tema, limitações, lacunas, datasets e editais. Teste a demo interativa no navegador." />
   <meta property="og:title" content="Thesis — IA para pesquisadores" />
-  <meta property="og:description" content="Da ideia ao estado da arte em minutos, não meses." />
+  <meta property="og:description" content="Da ideia ao estado da arte em minutos, não meses. Inclui demo interativa completa no navegador." />
   <meta property="og:image" content="assets/screens/report.jpg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,6 +20,7 @@
       --serif: "Instrument Serif", "Times New Roman", serif;
       --mono: "JetBrains Mono", ui-monospace, monospace;
       --ease: cubic-bezier(.2,.7,.2,1);
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 28px -14px rgba(0,0,0,.14);
       --shadow-lg: 0 2px 4px rgba(0,0,0,.04), 0 30px 60px -20px rgba(0,0,0,.25);
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -27,51 +28,87 @@
     body { margin: 0; font-family: "Inter", system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
     img { display: block; max-width: 100%; }
     a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
     ::selection { background: var(--fg); color: var(--bg); }
     .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .wrap-wide { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
     .mono { font-family: var(--mono); }
     .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; margin: 0 0 14px; }
     h1, h2, h3 { margin: 0; letter-spacing: -0.035em; }
     h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; font-weight: 600; }
     h2 em, h1 em { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; }
-    .lead { font-size: 18px; color: var(--muted); max-width: 680px; margin: 18px 0 0; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 700px; margin: 18px 0 0; }
     section { padding: 104px 0; }
     .soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .dark { background: var(--fg); color: var(--bg); }
     .dark .eyebrow, .dark .lead { color: #9a9a9a; }
 
-    .btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid transparent; transition: transform .2s var(--ease), background .2s; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid transparent; background: transparent; transition: transform .2s var(--ease), background .2s, border-color .2s; white-space: nowrap; }
     .btn:active { transform: scale(.98); }
     .btn-primary { background: var(--fg); color: var(--bg); }
     .btn-primary:hover { background: #262626; }
     .btn-ghost { border-color: var(--line-2); background: var(--bg); }
     .btn-ghost:hover { border-color: var(--fg); }
-    .btn svg { width: 16px; height: 16px; }
-    .pill { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 12px; font-weight: 500; background: var(--bg); }
+    .btn-sm { height: 34px; padding: 0 13px; font-size: 13px; }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 12px; font-weight: 500; background: var(--bg); }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fg); display: inline-block; animation: pulseDot 1.6s infinite; }
+    @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
 
     /* nav */
     .nav { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.85); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--line); }
-    .nav .wrap { display: flex; align-items: center; height: 62px; gap: 28px; }
+    .nav .wrap { display: flex; align-items: center; height: 62px; gap: 24px; }
     .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; text-decoration: none; }
     .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--fg); color: var(--bg); display: grid; place-items: center; }
     .logo-mark svg { width: 16px; height: 16px; }
-    .nav-links { display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
-    .nav-links a { text-decoration: none; }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a { text-decoration: none; transition: color .15s; }
     .nav-links a:hover { color: var(--fg); }
-    .nav .btn { margin-left: auto; height: 36px; padding: 0 14px; font-size: 13px; }
+    .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .nav-actions .btn { height: 36px; padding: 0 14px; font-size: 13px; }
 
     /* hero */
-    .hero { padding: 88px 0 56px; position: relative; overflow: hidden; text-align: center; }
+    .hero { padding: 84px 0 56px; position: relative; overflow: hidden; text-align: center; }
     .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 25%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 55% at 50% 25%, #000 30%, transparent 75%); opacity: .7; }
     .hero .wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
     .hero h1 { font-size: clamp(42px, 7vw, 86px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 600; margin: 20px 0 22px; }
     .hero p.sub { font-size: 19px; color: var(--muted); max-width: 700px; margin: 0 0 32px; }
     .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .browser { margin-top: 64px; width: 100%; border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; background: var(--bg); box-shadow: var(--shadow-lg); }
-    .browser-bar { height: 38px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--bg-soft); }
-    .browser-bar > span { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); }
-    .browser-bar .url { margin: 0 auto; font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 3px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+    .browser { margin-top: 56px; width: 100%; border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; background: var(--bg); box-shadow: var(--shadow-lg); }
+    .browser-bar { height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--bg-soft); }
+    .browser-bar > span.dot-w { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); flex: none; }
+    .browser-bar .url { margin: 0 auto; font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 3px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); max-width: 48vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .browser-bar .bar-act { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+    .bar-btn { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg); font-size: 11.5px; font-weight: 500; text-decoration: none; color: var(--fg); transition: border-color .15s, background .15s; }
+    .bar-btn:hover { border-color: var(--fg); }
+    .bar-btn.dark-b { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .bar-btn.dark-b:hover { background: #262626; }
+    .bar-btn svg { width: 12px; height: 12px; }
     .browser img { width: 100%; cursor: zoom-in; }
+
+    /* live demo section */
+    .demo-sec { padding: 92px 0; }
+    .demo-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+    .demo-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .demo-launcher { margin-top: 32px; background: var(--bg); border: 1px solid var(--line-2); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); }
+    .demo-form { display: flex; gap: 10px; align-items: center; }
+    .demo-form input { flex: 1; min-width: 0; height: 44px; border: 0; outline: none; font-family: inherit; font-size: 15px; background: transparent; padding: 0 6px; color: var(--fg); }
+    .demo-form input::placeholder { color: var(--muted-2); }
+    .demo-form .btn { height: 42px; padding: 0 18px; font-size: 14px; }
+    .demo-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .demo-chips > span { font-size: 12px; color: var(--muted); margin-right: 4px; }
+    .d-chip { border: 1px solid var(--line-2); background: var(--bg-soft); border-radius: 999px; height: 28px; padding: 0 11px; font-size: 12px; color: var(--fg-2); transition: all .15s; }
+    .d-chip:hover { border-color: var(--fg); background: var(--fg); color: var(--bg); }
+
+    .demo-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 22px; }
+    .d-tab { height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg); font-size: 13px; font-weight: 500; color: var(--muted); transition: all .15s; display: inline-flex; align-items: center; gap: 6px; }
+    .d-tab:hover { border-color: var(--fg); color: var(--fg); }
+    .d-tab.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+    .demo-browser { margin-top: 16px; }
+    .demo-frame { display: block; width: 100%; height: min(82vh, 800px); min-height: 620px; border: 0; background: #fff; }
+    .demo-foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+    .demo-foot code { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--line-2); border-radius: 5px; padding: 1px 5px; background: var(--bg); color: var(--fg); }
 
     /* problem */
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
@@ -94,7 +131,8 @@
     .g-tab span { display: block; font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
     .g-view .browser { margin-top: 0; }
     .g-view img { transition: opacity .25s; }
-    .g-cap { margin: 16px 4px 0; color: var(--fg-2); font-size: 15px; }
+    .g-cap-row { margin: 16px 4px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .g-cap { margin: 0; color: var(--fg-2); font-size: 15px; flex: 1; min-width: 240px; }
 
     /* steps */
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
@@ -161,7 +199,9 @@
     .cta { text-align: center; }
     .cta h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 32px; }
     .cta .btn-primary { background: var(--bg); color: var(--fg); }
+    .cta .btn-primary:hover { background: #e8e8e8; }
     .cta .btn-ghost { background: transparent; color: var(--bg); border-color: #333; }
+    .cta .btn-ghost:hover { border-color: var(--bg); }
     footer { padding: 32px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
@@ -185,14 +225,20 @@
       .diff { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
       .diff:last-child { border-bottom: 0 !important; }
       .phone { max-width: 300px; margin: 0 auto; }
+      .demo-frame { height: 680px; min-height: 540px; }
     }
     @media (max-width: 600px) {
-      .wrap { padding: 0 16px; }
-      section { padding: 72px 0; }
+      .wrap, .wrap-wide { padding: 0 16px; }
+      section, .demo-sec { padding: 72px 0; }
       .grid-4 { grid-template-columns: 1fr; }
       .hero { padding-top: 56px; }
       .hero p.sub { font-size: 17px; }
       .hero h1 br, .cta h2 br { display: none; }
+      .nav-actions .btn-ghost { display: none; }
+      .demo-form { flex-direction: column; align-items: stretch; }
+      .demo-form .btn { width: 100%; }
+      .browser-bar .url { display: none; }
+      .demo-frame { height: 620px; }
     }
   </style>
 </head>
@@ -205,34 +251,118 @@
       Thesis
     </a>
     <div class="nav-links">
+      <a href="#demo">Demo ao vivo</a>
       <a href="#problema">Problema</a>
-      <a href="#solucao">Solução</a>
+      <a href="#solucao">Telas reais</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#tecnologia">Tecnologia</a>
       <a href="#status">Estado atual</a>
       <a href="#negocio">Negócio</a>
     </div>
-    <a class="btn btn-primary" href="https://github.com/medeirosdev/Thesis" target="_blank" rel="noopener">Ver o código</a>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="https://github.com/medeirosdev/Thesis" target="_blank" rel="noopener">Código</a>
+      <a class="btn btn-primary" href="#demo">Testar demo</a>
+    </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="pill">HackBrasil 2026 · Projeto</span>
+    <span class="pill"><span class="live-dot"></span> HackBrasil 2026 · Projeto + Demo interativa</span>
     <h1 class="reveal">Da ideia ao <em>estado da arte</em><br/>em minutos, não meses.</h1>
     <p class="sub reveal">A <strong>Thesis</strong> é uma plataforma de IA para pesquisadores. Você descreve uma ideia de pesquisa
       e recebe um relatório com o que já foi feito, quem trabalha no tema, as limitações da área e onde está a sua lacuna.</p>
     <div class="hero-cta reveal">
-      <a class="btn btn-primary" href="#solucao">Ver a plataforma
+      <a class="btn btn-primary" href="#demo">Testar demo agora
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="demo.html">Abrir demo em tela cheia
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
       <a class="btn btn-ghost" href="#rodar">Rodar localmente</a>
     </div>
     <div class="browser reveal">
-      <div class="browser-bar"><span></span><span></span><span></span><div class="url">localhost:8080/app.html</div></div>
+      <div class="browser-bar">
+        <span class="dot-w"></span><span class="dot-w"></span><span class="dot-w"></span>
+        <div class="url">localhost:8080/app.html</div>
+        <div class="bar-act">
+          <a class="bar-btn dark-b" href="#demo">Testar ao vivo ↓</a>
+        </div>
+      </div>
       <img src="assets/screens/report.jpg" alt="Relatório da Thesis com score de novidade, indicadores e síntese da IA" data-zoom />
     </div>
   </div>
 </header>
+
+<!-- DEMO INTERATIVA COMPLETA -->
+<section class="soft demo-sec" id="demo">
+  <div class="wrap-wide">
+    <div class="demo-head">
+      <div>
+        <p class="eyebrow">Demo interativa · completa no navegador</p>
+        <h2 class="reveal">Experimente a Thesis <em>agora mesmo.</em></h2>
+        <p class="lead reveal">Workspace completo funcionando direto aqui com dados simulados — sem login e sem instalar nada.
+          Explore o relatório pronto, abra artigos, navegue no grafo de pesquisadores, converse no chat ou digite sua própria ideia abaixo.</p>
+      </div>
+      <div class="demo-head-actions reveal">
+        <a class="btn btn-primary btn-sm" id="demoFullTop" href="demo.html?open=0">Abrir em tela cheia
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="demo-launcher reveal">
+      <form class="demo-form" id="demoLauncher">
+        <input id="demoIdeaInput" type="text" placeholder="Digite qualquer ideia de pesquisa para simular o pipeline completo dos agentes…" autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Simular pesquisa
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="demo-chips">
+        <span>Testar uma ideia:</span>
+        <button type="button" class="d-chip" data-run-idea="Usar modelos de linguagem para detectar sinais precoces de Alzheimer a partir da fala espontânea de idosos brasileiros">Alzheimer pela fala (PT-BR)</button>
+        <button type="button" class="d-chip" data-run-idea="Sensoriamento remoto com deep learning para detectar desmatamento ilegal na Amazônia em tempo real">Desmatamento na Amazônia</button>
+        <button type="button" class="d-chip" data-run-idea="Biochar de resíduos de cana para reduzir emissões de óxido nitroso em solos tropicais">Biochar em solos tropicais</button>
+        <button type="button" class="d-chip" data-run-idea="Impacto de algoritmos de recomendação na polarização política de jovens brasileiros">Polarização política</button>
+        <button type="button" class="d-chip" data-run-idea="Aprendizado federado para diagnóstico de retinopatia diabética em hospitais públicos">Retinopatia diabética no SUS</button>
+      </div>
+    </div>
+
+    <div class="demo-presets reveal" id="demoPresets" role="tablist" aria-label="Atalhos da demo">
+      <button type="button" class="d-tab on" data-preset="overview">Visão geral</button>
+      <button type="button" class="d-tab" data-preset="papers">Artigos</button>
+      <button type="button" class="d-tab" data-preset="prior">Já foi feito?</button>
+      <button type="button" class="d-tab" data-preset="people">Pesquisadores &amp; grafo</button>
+      <button type="button" class="d-tab" data-preset="limits">Limitações</button>
+      <button type="button" class="d-tab" data-preset="gaps">Lacunas</button>
+      <button type="button" class="d-tab" data-preset="resources">Datasets &amp; editais</button>
+      <button type="button" class="d-tab" data-preset="write">Escrever com IA</button>
+      <button type="button" class="d-tab" data-preset="chat">Chat com o relatório</button>
+      <button type="button" class="d-tab" data-preset="new">Nova pesquisa</button>
+      <button type="button" class="d-tab" data-preset="library">Biblioteca</button>
+      <button type="button" class="d-tab" data-preset="alerts">Alertas</button>
+    </div>
+
+    <div class="browser demo-browser reveal">
+      <div class="browser-bar">
+        <span class="dot-w"></span><span class="dot-w"></span><span class="dot-w"></span>
+        <div class="url" id="demoUrl">demo.thesis.ai/relatorio/alzheimer-fala-espontanea</div>
+        <div class="bar-act">
+          <button type="button" class="bar-btn" id="demoReset" title="Reiniciar demo">Reiniciar</button>
+          <a class="bar-btn dark-b" id="demoFullBar" href="demo.html?open=0" title="Abrir workspace em tela cheia">Tela cheia ↗</a>
+        </div>
+      </div>
+      <iframe
+        id="demoFrame"
+        class="demo-frame"
+        src="demo.html?embed=1&open=0"
+        title="Demo interativa da plataforma Thesis"
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <div class="demo-foot">
+      <span>Dica: clique em qualquer citação <code>[1]</code> para abrir o artigo, aperte <code>⌘K</code> dentro da demo para a paleta de comandos, ou clique em <strong>Exportar</strong> para baixar <code>.bib</code>, <code>.md</code> e <code>.csv</code> reais.</span>
+      <span class="mono">Dados simulados no navegador · Backend Docker usa OpenAlex + GitHub reais</span>
+    </div>
+  </div>
+</section>
 
 <!-- PROBLEMA -->
 <section id="problema">
@@ -260,29 +390,32 @@
   </div>
 </section>
 
-<!-- SOLUÇÃO -->
+<!-- SOLUÇÃO (TELAS REAIS COM OPENALEX) -->
 <section class="soft" id="solucao">
   <div class="wrap">
-    <p class="eyebrow">A solução</p>
+    <p class="eyebrow">A solução · telas reais com OpenAlex</p>
     <h2 class="reveal">Uma pergunta. <em>Um relatório completo.</em></h2>
-    <p class="lead reveal">Telas reais da plataforma funcionando. Clique em cada seção para ver — e na imagem para ampliar.</p>
+    <p class="lead reveal">Capturas reais da plataforma rodando com o backend conectado ao OpenAlex e GitHub. Clique em cada seção para ver — na imagem para ampliar — ou teste direto na demo acima.</p>
     <div class="gallery">
       <div class="g-tabs" id="gTabs" role="tablist">
-        <button class="g-tab on" role="tab" data-img="report" data-cap="Score de novidade de 0 a 100, números reais da área vindos do OpenAlex (trabalhos, autores, países, crescimento) e uma síntese com citações clicáveis."><strong>Visão geral</strong><span>Veredito, números da área e síntese</span></button>
-        <button class="g-tab" role="tab" data-img="prior" data-cap="A ideia é comparada com os 3 trabalhos mais próximos em 6 dimensões — problema, método, dados, contexto, métrica e desenho — e com patentes."><strong>Já foi feito?</strong><span>Comparação com trabalhos e patentes</span></button>
-        <button class="g-tab" role="tab" data-img="people" data-cap="Pesquisadores reais do OpenAlex com h-index, instituição e link para o perfil (ORCID), a rede de coautorias entre eles e as instituições com mais trabalhos no tema."><strong>Pesquisadores</strong><span>Quem trabalha no tema</span></button>
-        <button class="g-tab" role="tab" data-img="limits" data-cap="Limitações recorrentes na pesquisa da área, com severidade e como mitigar, e um checklist de robustez do seu projeto. Nesta versão, são padrões estimados (sinalizados na tela)."><strong>Limitações</strong><span>O que costuma dar errado</span></button>
-        <button class="g-tab" role="tab" data-img="gaps" data-cap="Lacunas ranqueadas por potencial, com hipótese sugerida. Um clique transforma a lacuna em nova pesquisa ou em projeto."><strong>Lacunas</strong><span>Onde está a oportunidade</span></button>
-        <button class="g-tab" role="tab" data-img="paper" data-cap="Artigos reais com resumo original, por que importam para a sua ideia, link para o artigo (DOI) e citação pronta em ABNT, APA ou BibTeX."><strong>Artigos</strong><span>Leitura guiada e citações</span></button>
-        <button class="g-tab" role="tab" data-img="chat" data-cap="Pergunte qualquer coisa ao relatório: quem contatar, quais datasets usar, quais editais estão abertos."><strong>Chat com o relatório</strong><span>Perguntas em linguagem natural</span></button>
-        <button class="g-tab" role="tab" data-img="write" data-cap="Revisão de literatura, abstract em inglês, justificativa para edital, e-mail para colaborador e pitch — escritos a partir das fontes do relatório."><strong>Escrever com IA</strong><span>Do relatório ao texto</span></button>
+        <button class="g-tab on" role="tab" data-img="report" data-demo="overview" data-cap="Score de novidade de 0 a 100, números reais da área vindos do OpenAlex (trabalhos, autores, países, crescimento) e uma síntese com citações clicáveis."><strong>Visão geral</strong><span>Veredito, números da área e síntese</span></button>
+        <button class="g-tab" role="tab" data-img="prior" data-demo="prior" data-cap="A ideia é comparada com os 3 trabalhos mais próximos em 6 dimensões — problema, método, dados, contexto, métrica e desenho — e com patentes."><strong>Já foi feito?</strong><span>Comparação com trabalhos e patentes</span></button>
+        <button class="g-tab" role="tab" data-img="people" data-demo="people" data-cap="Pesquisadores reais do OpenAlex com h-index, instituição e link para o perfil (ORCID), a rede de coautorias entre eles e as instituições com mais trabalhos no tema."><strong>Pesquisadores</strong><span>Quem trabalha no tema</span></button>
+        <button class="g-tab" role="tab" data-img="limits" data-demo="limits" data-cap="Limitações recorrentes na pesquisa da área, com severidade e como mitigar, e um checklist de robustez do seu projeto. Nesta versão, são padrões estimados (sinalizados na tela)."><strong>Limitações</strong><span>O que costuma dar errado</span></button>
+        <button class="g-tab" role="tab" data-img="gaps" data-demo="gaps" data-cap="Lacunas ranqueadas por potencial, com hipótese sugerida. Um clique transforma a lacuna em nova pesquisa ou em projeto."><strong>Lacunas</strong><span>Onde está a oportunidade</span></button>
+        <button class="g-tab" role="tab" data-img="paper" data-demo="papers" data-cap="Artigos reais com resumo original, por que importam para a sua ideia, link para o artigo (DOI) e citação pronta em ABNT, APA ou BibTeX."><strong>Artigos</strong><span>Leitura guiada e citações</span></button>
+        <button class="g-tab" role="tab" data-img="chat" data-demo="chat" data-cap="Pergunte qualquer coisa ao relatório: quem contatar, quais datasets usar, quais editais estão abertos."><strong>Chat com o relatório</strong><span>Perguntas em linguagem natural</span></button>
+        <button class="g-tab" role="tab" data-img="write" data-demo="write" data-cap="Revisão de literatura, abstract em inglês, justificativa para edital, e-mail para colaborador e pitch — escritos a partir das fontes do relatório."><strong>Escrever com IA</strong><span>Do relatório ao texto</span></button>
       </div>
       <div class="g-view">
         <div class="browser">
-          <div class="browser-bar"><span></span><span></span><span></span><div class="url">localhost:8080/app.html</div></div>
+          <div class="browser-bar"><span class="dot-w"></span><span class="dot-w"></span><span class="dot-w"></span><div class="url">localhost:8080/app.html</div></div>
           <img id="gImg" src="assets/screens/report.jpg" alt="Tela selecionada da plataforma" data-zoom />
         </div>
-        <p class="g-cap" id="gCap">Score de novidade de 0 a 100, indicadores da área e uma síntese da IA com citações numeradas e clicáveis.</p>
+        <div class="g-cap-row">
+          <p class="g-cap" id="gCap">Score de novidade de 0 a 100, indicadores da área e uma síntese da IA com citações numeradas e clicáveis.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="gTryDemo" data-try-demo="overview">Testar esta aba na demo ↑</button>
+        </div>
       </div>
     </div>
   </div>
@@ -364,7 +497,7 @@
     <p class="eyebrow">Estado atual · transparência</p>
     <h2 class="reveal">O que já funciona <em>e o que vem a seguir.</em></h2>
     <p class="lead reveal">O produto funciona de ponta a ponta e já usa <strong>dados científicos reais</strong>: artigos, pesquisadores
-      e números da área vêm do OpenAlex. O que ainda é estimado aparece sinalizado na própria interface.</p>
+      e números da área vêm do OpenAlex. Aqui nesta página, incluímos também uma <a href="#demo"><strong>demo interativa simulada</strong></a> para você testar toda a experiência sem precisar instalar nada.</p>
     <div class="status">
       <div class="card reveal"><h3>Funcionando hoje</h3>
         <ul>
@@ -437,7 +570,8 @@
   <div class="wrap">
     <h2 class="reveal">Sua próxima descoberta<br/>começa com uma pergunta.</h2>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="https://github.com/medeirosdev/Thesis" target="_blank" rel="noopener">Ver o código no GitHub</a>
+      <a class="btn btn-primary" href="demo.html">Abrir demo em tela cheia</a>
+      <a class="btn btn-ghost" href="https://github.com/medeirosdev/Thesis" target="_blank" rel="noopener">Ver o código no GitHub</a>
       <a class="btn btn-ghost" href="#rodar">Como rodar</a>
     </div>
   </div>
@@ -453,14 +587,112 @@
 <div class="lb" id="lb" role="dialog" aria-label="Imagem ampliada"><img id="lbImg" alt="" /></div>
 
 <script>
-  // Gallery tabs
+  // Live demo controller
+  const demoFrame = document.getElementById('demoFrame');
+  const demoPresets = document.getElementById('demoPresets');
+  const demoUrl = document.getElementById('demoUrl');
+  const demoFullTop = document.getElementById('demoFullTop');
+  const demoFullBar = document.getElementById('demoFullBar');
+  const demoLauncher = document.getElementById('demoLauncher');
+  const demoIdeaInput = document.getElementById('demoIdeaInput');
+  let frameReady = false;
+  let pendingCmd = null;
+
+  function sendDemo(cmd) {
+    if (!demoFrame.contentWindow) return;
+    if (!frameReady) { pendingCmd = cmd; return; }
+    demoFrame.contentWindow.postMessage({ type: 'thesis:demo', ...cmd }, '*');
+  }
+  demoFrame.addEventListener('load', () => {
+    frameReady = true;
+    if (pendingCmd) { const c = pendingCmd; pendingCmd = null; sendDemo(c); }
+  });
+
+  function setActivePreset(key) {
+    demoPresets.querySelectorAll('.d-tab').forEach((b) => b.classList.toggle('on', b.dataset.preset === key));
+  }
+
+  function applyPreset(key) {
+    setActivePreset(key);
+    if (key === 'new') sendDemo({ action: 'new' });
+    else if (key === 'library' || key === 'alerts') sendDemo({ action: 'view', view: key });
+    else if (key === 'chat') sendDemo({ action: 'chat', tab: 'overview' });
+    else sendDemo({ action: 'tab', tab: key, chat: false });
+  }
+
+  demoPresets.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-preset]');
+    if (!b) return;
+    applyPreset(b.dataset.preset);
+  });
+
+  demoLauncher.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const idea = demoIdeaInput.value.trim();
+    if (idea.length < 8) { demoIdeaInput.focus(); return; }
+    setActivePreset('overview');
+    sendDemo({ action: 'run', idea });
+  });
+
+  document.querySelectorAll('[data-run-idea]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const idea = b.dataset.runIdea;
+      demoIdeaInput.value = idea;
+      setActivePreset('overview');
+      sendDemo({ action: 'run', idea });
+      demoFrame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  document.getElementById('demoReset').addEventListener('click', () => {
+    frameReady = false;
+    setActivePreset('overview');
+    demoFrame.src = 'demo.html?embed=1&open=0&t=' + Date.now();
+  });
+
+  // Sync browser bar URL & fullscreen link with live demo state
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || d.type !== 'thesis:state') return;
+    frameReady = true;
+    let url = 'demo.thesis.ai/workspace';
+    let full = 'demo.html';
+    if (d.view === 'report') {
+      const slug = (d.slug || 'relatorio').slice(0, 34);
+      url = `demo.thesis.ai/r/${slug}${d.tab && d.tab !== 'overview' ? '#' + d.tab : ''}`;
+      full = `demo.html?${d.seed ? 'seed=' + encodeURIComponent(d.seed) : 'open=0'}${d.tab ? '&tab=' + encodeURIComponent(d.tab) : ''}${d.chat ? '&chat=1' : ''}`;
+      setActivePreset(d.chat ? 'chat' : (d.tab || 'overview'));
+    } else if (d.view === 'run') {
+      url = 'demo.thesis.ai/agentes/executando';
+      full = 'demo.html';
+    } else if (d.view === 'library') {
+      url = 'demo.thesis.ai/biblioteca';
+      full = 'demo.html?view=library';
+      setActivePreset('library');
+    } else if (d.view === 'alerts') {
+      url = 'demo.thesis.ai/alertas';
+      full = 'demo.html?view=alerts';
+      setActivePreset('alerts');
+    } else {
+      url = 'demo.thesis.ai/nova-pesquisa';
+      full = 'demo.html';
+      setActivePreset('new');
+    }
+    demoUrl.textContent = url;
+    demoFullTop.href = full;
+    demoFullBar.href = full;
+  });
+
+  // Gallery tabs (real screenshots)
   const tabs = document.getElementById('gTabs');
   const img = document.getElementById('gImg');
   const cap = document.getElementById('gCap');
+  const gTryDemo = document.getElementById('gTryDemo');
   tabs.addEventListener('click', (e) => {
     const b = e.target.closest('.g-tab');
     if (!b || b.classList.contains('on')) return;
     tabs.querySelectorAll('.g-tab').forEach((t) => t.classList.toggle('on', t === b));
+    gTryDemo.dataset.tryDemo = b.dataset.demo || 'overview';
     img.style.opacity = 0;
     setTimeout(() => {
       img.src = `assets/screens/${b.dataset.img}.jpg`;
@@ -469,8 +701,13 @@
       img.onload = () => { img.style.opacity = 1; };
     }, 150);
   });
-  // Preload gallery images
   tabs.querySelectorAll('.g-tab').forEach((t) => { new Image().src = `assets/screens/${t.dataset.img}.jpg`; });
+
+  gTryDemo.addEventListener('click', () => {
+    const key = gTryDemo.dataset.tryDemo || 'overview';
+    applyPreset(key);
+    document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+  });
 
   // Lightbox
   const lb = document.getElementById('lb');
